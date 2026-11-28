@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Title 01 — Your Name</title>
+<meta name="description" content="Case study: a horror short built in Blender — lighting, lookdev and compositing breakdown.">
+<meta name="theme-color" content="#060706">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Project Title 01 — Your Name">
+<meta property="og:image" content="../assets/img/work-01.webp">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<script>document.documentElement.classList.remove('no-js');</script>
+</head>
+<body>
+
+<a class="skip-link" href="#film">Skip to case study</a>
+
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="../index.html">Your Name <span>Blender artist</span></a>
+    <nav class="nav__links" aria-label="Primary">
+      <a class="nav__link" href="../index.html#work">Work</a>
+      <a class="nav__link" href="../index.html#about">About</a>
+      <a class="nav__link" href="../index.html#contact">Contact</a>
+    </nav>
+    <div class="nav__end">
+      <a class="nav__cta" href="../index.html#contact">Start a project</a>
+      <button class="nav__burger" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+        <span>Menu</span><i aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <p class="menu__index mono">Chapter — 01</p>
+  <nav aria-label="Mobile">
+    <ul class="menu__list">
+      <li class="menu__item" style="--i:0"><a class="menu__link" href="../index.html#work">Work <span>01</span></a></li>
+      <li class="menu__item" style="--i:1"><a class="menu__link" href="../index.html#about">About <span>02</span></a></li>
+      <li class="menu__item" style="--i:2"><a class="menu__link" href="../index.html#contact">Contact <span>03</span></a></li>
+    </ul>
+  </nav>
+  <div class="menu__foot">
+    <a class="mono" href="mailto:onsundevelopers@gmail.com">onsundevelopers@gmail.com</a>
+    <p class="mono">Available for select projects — 2026</p>
+  </div>
+</div>
+
+<main id="top">
+
+  <section class="cs-hero">
+    <div class="cs-hero__media">
+      <img src="../assets/img/work-01.webp" width="1600" height="864" fetchpriority="high" decoding="async"
+           alt="A porcelain doll head on a wooden kitchen counter, lit by one amber bulb and green wall light.">
+    </div>
+    <div class="cs-hero__scrim" aria-hidden="true"></div>
+    <div class="cs-hero__inner wrap">
+      <div class="cs-hero__kicker mono">
+        <a class="cs-back" href="../index.html#work">&larr; All work</a>
+        <span>/</span>
+        <span>Chapter 01</span>
+      </div>
+      <h1 class="cs-hero__title">Project Title 01</h1>
+      <div class="cs-hero__cover">
+        <p class="mono">Horror short &middot; Blender / Cycles &middot; 2026</p>
+        <p class="mono">Placeholder case study — replace with your own project</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <dl class="cs-specs">
+      <div class="cs-spec"><dt class="mono">Role</dt><dd>Direction, 3D, lighting, comp</dd></div>
+      <div class="cs-spec"><dt class="mono">Software</dt><dd>Blender, Cycles, Nuke</dd></div>
+      <div class="cs-spec"><dt class="mono">Format</dt><dd>2.39 : 1 &middot; 24 fps &middot; 4K</dd></div>
+      <div class="cs-spec"><dt class="mono">Status</dt><dd>Placeholder entry</dd></div>
+    </dl>
+  </div>
+
+  <div class="wrap">
+    <div class="cs-body">
+
+      <aside class="cs-toc" aria-label="Contents">
+        <p class="cs-toc__title mono">Contents</p>
+        <ol>
+          <li><a href="#film">The idea</a></li>
+          <li><a href="#render">Final render</a></li>
+          <li><a href="#bts">Behind the scenes</a></li>
+          <li><a href="#viewport">Blender viewport</a></li>
+          <li><a href="#modelling">Modelling &amp; wireframe</a></li>
+          <li><a href="#vfx">VFX breakdown</a></li>
+          <li><a href="#credits">Toolkit &amp; credits</a></li>
+        </ol>
+      </aside>
+
+      <div class="cs-main">
+
+        <section class="cs-block" id="film">
+          <div class="cs-block__head">
+            <span class="cs-block__num">01</span>
+            <h2 class="cs-block__title">The <em>idea</em></h2>
+          </div>
+          <div class="body-copy">
+            <p>An object in the wrong room will carry more dread than anything that moves. The brief I set myself was deliberately narrow: no cuts, no music sting, no reveal. One push-in, one practical bulb, one counter.</p>
+            <p>Everything in the frame had to justify itself. The plates are there for scale and repetition; the head is there to look back. The grade pushes green into the shadows and keeps the bulb warm but slightly sick — a kitchen that was used recently and then abandoned.</p>
+          </div>
+          <p class="cs-quote" style="margin-top:clamp(24px,3vw,38px)">A slow camera doesn't create tension. It just stops you from looking away.</p>
+        </section>
+
+        <section class="cs-block" id="render">
+          <div class="cs-block__head">
+            <span class="cs-block__num">02</span>
+            <h2 class="cs-block__title">Final <em>render</em></h2>
+          </div>
+          <figure class="cs-figure">
+            <button class="cs-media cs-media--wide" type="button" data-lightbox aria-label="Open the final render still">
+              <img src="../assets/img/detail-01.webp" width="1200" height="648" loading="lazy" decoding="async"
+                   alt="Final graded frame — the doll's head and shelves of plates in green light.">
+            </button>
+            <figcaption class="mono"><span>Final grade — placeholder still</span><span>Cycles · 2K · 128 samples</span></figcaption>
+          </figure>
+          <div class="body-copy" style="margin-top:clamp(20px,3vw,30px)">
+            <p>Rendered in Cycles with a light path budget kept low on purpose. The noise that survives denoising is part of the texture — the frame should feel photographed, not generated.</p>
+          </div>
+        </section>
+
+        <section class="cs-block" id="bts">
+          <div class="cs-block__head">
+            <span class="cs-block__num">03</span>
+            <h2 class="cs-block__title">Behind <em>the scenes</em></h2>
+          </div>
+          <figure class="cs-figure">
+            <div class="cs-media cs-media--wide">
+              <img src="../assets/img/bts.webp" width="1400" height="933" loading="lazy" decoding="async"
+                   alt="A cinema camera on a gimbal inside a dark, decaying room, with small practical lights.">
+            </div>
+            <figcaption class="mono"><span>Set photography — placeholder</span><span>Replace with your BTS stills</span></figcaption>
+          </figure>
+          <div class="body-copy" style="margin-top:clamp(20px,3vw,30px)">
+            <p>The room was lit the way the CG version would later be lit: one source, one bounce, nothing else. Keeping the reference simple made the hand-off between live action and 3D almost invisible — a practical that reads the same in both worlds is worth more than a perfect render.</p>
+            <p>Camera moves were tested on set with a gimbal and repeated in 3D with matched focal length, height and speed.</p>
+          </div>
+        </section>
+
+        <section class="cs-block" id="viewport">
+          <div class="cs-block__head">
+            <span class="cs-block__num">04</span>
+            <h2 class="cs-block__title">Blender <em>viewport</em></h2>
+          </div>
+          <div class="ph ph--viewport">
+            <span class="ph__mark" aria-hidden="true"></span>
+            <p class="ph__label">Blender viewport — screenshot here</p>
+            <p class="ph__spec">Solid / material preview · scene assembly</p>
+          </div>
+          <div class="body-copy" style="margin-top:clamp(20px,3vw,30px)">
+            <p>The scene is built around a single camera that never leaves its track. Once the frame is locked, everything else is detail: what the bulb touches, what the green reaches, and what stays black.</p>
+          </div>
+        </section>
+
+        <section class="cs-block" id="modelling">
+          <div class="cs-block__head">
+            <span class="cs-block__num">05</span>
+            <h2 class="cs-block__title">Modelling &amp; <em>wireframe</em></h2>
+          </div>
+          <div class="ph ph--grid">
+            <span class="ph__mark" aria-hidden="true"></span>
+            <p class="ph__label">Wireframe / clay render — add here</p>
+            <p class="ph__spec">Topology pass · low-poly blockout</p>
+          </div>
+          <div class="body-copy" style="margin-top:clamp(20px,3vw,30px)">
+            <p>Hard surfaces were modelled clean and beveled, then aged with roughness variation instead of extra geometry. The wireframe stays readable because the silhouette has to survive being lit by one bulb.</p>
+          </div>
+        </section>
+
+        <section class="cs-block" id="vfx">
+          <div class="cs-block__head">
+            <span class="cs-block__num">06</span>
+            <h2 class="cs-block__title">VFX <em>breakdown</em></h2>
+          </div>
+          <div class="cs-triple">
+            <div class="ph ph--vfx" style="min-height:180px">
+              <p class="ph__spec">01 / Plate</p>
+            </div>
+            <div class="ph ph--vfx" style="min-height:180px">
+              <p class="ph__spec">02 / CG pass</p>
+            </div>
+            <div class="ph ph--vfx" style="min-height:180px">
+              <p class="ph__spec">03 / Comp</p>
+            </div>
+          </div>
+          <ol class="cs-steps">
+            <li>Plate cleaned and stabilised, then matched to the 3D camera in Blender.</li>
+            <li>Environment rendered as separate passes: beauty, AO, mist, depth.</li>
+            <li>Composited in Nuke with grain, gate weave and a final teal-amber grade.</li>
+          </ol>
+        </section>
+
+        <section class="cs-block" id="credits">
+          <div class="cs-block__head">
+            <span class="cs-block__num">07</span>
+            <h2 class="cs-block__title">Toolkit &amp; <em>credits</em></h2>
+          </div>
+          <div class="body-copy">
+            <p>Written, modelled, lit, rendered and cut by me. Sound and additional assistance credited below — replace with your own team.</p>
+          </div>
+          <div class="cs-tools">
+            <span class="cs-tool">Blender</span>
+            <span class="cs-tool">Cycles</span>
+            <span class="cs-tool">Geometry Nodes</span>
+            <span class="cs-tool">Nuke</span>
+            <span class="cs-tool">DaVinci Resolve</span>
+          </div>
+          <dl class="about__facts" style="margin-top:clamp(26px,3vw,38px)">
+            <div class="about__fact"><dt class="mono">Direction / 3D / Grade</dt><dd>Your Name</dd></div>
+            <div class="about__fact"><dt class="mono">Sound design</dt><dd>[ Collaborator ]</dd></div>
+            <div class="about__fact"><dt class="mono">Year</dt><dd>2026 — placeholder</dd></div>
+            <div class="about__fact"><dt class="mono">Runtime</dt><dd>[ 00:00 ] — add your runtime</dd></div>
+          </dl>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <section class="cs-next">
+    <div class="wrap cs-next__inner">
+      <div>
+        <span class="cs-next__label mono">Next chapter</span>
+        <a class="cs-next__link" href="project-02.html"><span>&rarr;</span> Project Title 02</a>
+      </div>
+      <a class="cs-back mono" href="../index.html#work">All work</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__bottom">
+      <p class="mono">&copy; 2026 Your Name</p>
+      <p class="mono">Placeholder case study — replace with your own project</p>
+      <a class="mono" href="#top">Back to top &uarr;</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js" defer></script>
+</body>
+</html>

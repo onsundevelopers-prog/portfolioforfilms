@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Title 04 — Your Name</title>
+<meta name="description" content="Case study: a night courtyard environment in Blender — fog, practical lights, render passes and grade.">
+<meta name="theme-color" content="#060706">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Project Title 04 — Your Name">
+<meta property="og:image" content="../assets/img/work-04.webp">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<script>document.documentElement.classList.remove('no-js');</script>
+</head>
+<body>
+
+<a class="skip-link" href="#film">Skip to case study</a>
+
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="../index.html">Your Name <span>Blender artist</span></a>
+    <nav class="nav__links" aria-label="Primary">
+      <a class="nav__link" href="../index.html#work">Work</a>
+      <a class="nav__link" href="../index.html#about">About</a>
+      <a class="nav__link" href="../index.html#contact">Contact</a>
+    </nav>
+    <div class="nav__end">
+      <a class="nav__cta" href="../index.html#contact">Start a project</a>
+      <button class="nav__burger" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+        <span>Menu</span><i aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <p class="menu__index mono">Chapter — 04</p>
+  <nav aria-label="Mobile">
+    <ul class="menu__list">
+      <li class="menu__item" style="--i:0"><a class="menu__link" href="../index.html#work">Work <span>01</span></a></li>
+      <li class="menu__item" style="--i:1"><a class="menu__link" href="../index.html#about">About <span>02</span></a></li>
+      <li class="menu__item" style="--i:2"><a class="menu__link" href="../index.html#contact">Contact <span>03</span></a></li>
+    </ul>
+  </nav>
+  <div class="menu__foot">
+    <a class="mono" href="mailto:onsundevelopers@gmail.com">onsundevelopers@gmail.com</a>
+    <p class="mono">Available for select projects — 2026</p>
+  </div>
+</div>
+
+<main id="top">
+
+  <section class="cs-hero">
+    <div class="cs-hero__media">
+      <img src="../assets/img/work-04.webp" width="1600" height="864" fetchpriority="high" decoding="async"
+           alt="An empty concrete courtyard at night, fog, one street lamp and puddles on cracked ground.">
+    </div>
+    <div class="cs-hero__scrim" aria-hidden="true"></div>
+    <div class="cs-hero__inner wrap">
+      <div class="cs-hero__kicker mono">
+        <a class="cs-back" href="../index.html#work">&larr; All work</a>
+        <span>/</span>
+        <span>Chapter 04</span>
+      </div>
+      <h1 class="cs-hero__title">Project Title 04</h1>
+      <div class="cs-hero__cover">
+        <p class="mono">Environment &middot; Blender / Cycles &middot; 2026</p>
+        <p class="mono">Placeholder case study — replace with your own project</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <dl class="cs-specs">
+      <div class="cs-spec"><dt class="mono">Role</dt><dd>Environment, light, grade</dd></div>
+      <div class="cs-spec"><dt class="mono">Software</dt><dd>Blender, Cycles, Resolve</dd></div>
+      <div class="cs-spec"><dt class="mono">Format</dt><dd>2.39 : 1 &middot; 6K render</dd></div>
+      <div class="cs-spec"><dt class="mono">Status</dt><dd>Placeholder entry</dd></div>
+    </dl>
+  </div>
+
+  <div class="wrap">
+    <div class="cs-body">
+
+      <aside class="cs-toc" aria-label="Contents">
+        <p class="cs-toc__title mono">Contents</p>
+        <ol>
+          <li><a href="#film">The location</a></li>
+          <li><a href="#render">Final render</a></li>
+          <li><a href="#bts">Fog &amp; light</a></li>
+          <li><a href="#viewport">Blender viewport</a></li>
+          <li><a href="#modelling">Modelling &amp; wireframe</a></li>
+          <li><a href="#vfx">Render passes</a></li>
+          <li><a href="#credits">Toolkit &amp; credits</a></li>
+        </ol>
+      </aside>
+
+      <div class="cs-main">
+
+        <section class="cs-block" id="film">
+          <div class="cs-block__head">
+            <span class="cs-block__num">01</span>
+            <h2 class="cs-block__title">The <em>location</em></h2>
+          </div>
+          <div class="body-copy">
+            <p>An empty courtyard at three in the morning is a stage waiting for a body. No actors, no camera move, no sound — just a place that looks like it has already decided what happens next.</p>
+            <p>Everything is built around the sodium lamp: the wet concrete, the peeling paint, the fog that makes the light visible. The composition is a corridor without a corridor — walls on both sides, a single source in the middle, and a dark doorway the eye keeps returning to.</p>
+          </div>
+          <p class="cs-quote" style="margin-top:clamp(24px,3vw,38px)">Fog is the cheapest way to make a lamp look like it matters.</p>
+        </section>
+
+        <section class="cs-block" id="render">
+          <div class="cs-block__head">
+            <span class="cs-block__num">02</span>
+            <h2 class="cs-block__title">Final <em>render</em></h2>
+          </div>
+          <figure class="cs-figure">
+            <button class="cs-media cs-media--wide" type="button" data-lightbox aria-label="Open the final environment still">
+              <img src="../assets/img/detail-04.webp" width="1200" height="648" loading="lazy" decoding="async"
+                   alt="The courtyard lit by a single amber lamp, with fog and reflections in the puddles.">
+            </button>
+            <figcaption class="mono"><span>Final grade — placeholder still</span><span>Cycles · 6K · 512 samples</span></figcaption>
+          </figure>
+          <div class="body-copy" style="margin-top:clamp(20px,3vw,30px)">
+            <p>Rendered at 6K so the camera could push in later without losing grain structure. The image is deliberately underlit — most of the frame sits in shadow, and the grade protects that instead of lifting it.</p>
+          </div>
+        </section>
+
+        <section class="cs-block" id="bts">
+          <div class="cs-block__head">
+            <span class="cs-block__num">03</span>
+            <h2 class="cs-block__title">Fog &amp; <em>light</em></h2>
+          </div>
+          <div class="cs-pair cs-pair--offset">
+            <figure class="cs-figure">
+              <div class="cs-media">
+                <img src="../assets/img/bts.webp" width="1400" height="933" loading="lazy" decoding="async"
+                     alt="Lighting reference on set: practical lamps and haze in a dark interior.">
+              </div>
+              <figcaption class="mono"><span>Lighting reference</span><span>Practical study</span></figcaption>
+            </figure>
+            <div class="ph ph--viewport" style="min-height:clamp(220px,26vw,340px)">
+              <span class="ph__mark" aria-hidden="true"></span>
+              <p class="ph__label">Volume study — add here</p>
+              <p class="ph__spec">Principled volume · density test</p>
+            </div>
+          </div>
+          <div class="body-copy" style="margin-top:clamp(20px,3vw,30px)">
+            <p>Three light sources do all the work: a warm sodium practical, a cold sky fill, and a hidden green kicker raking the right-hand wall. Fog density was matched to real night air — enough to see the beam, never enough to hide the wall.</p>
+          </div>
+        </section>
+
+        <section class="cs-block" id="viewport">
+          <div class="cs-block__head">
+            <span class="cs-block__num">04</span>
+            <h2 class="cs-block__title">Blender <em>viewport</em></h2>
+          </div>
+          <div class="ph ph--viewport">
+            <span class="ph__mark" aria-hidden="true"></span>
+            <p class="ph__label">Blender viewport — screenshot here</p>
+            <p class="ph__spec">Solid view · full scene, no textures</p>
+          </div>
+          <div class="body-copy" style="margin-top:clamp(20px,3vw,30px)">
+            <p>The courtyard is a closed box — four walls, one doorway, one lamp. Nothing was built beyond the frame; the illusion of a city comes from what the fog implies, not from geometry.</p>
+          </div>
+        </section>
+
+        <section class="cs-block" id="modelling">
+          <div class="cs-block__head">
+            <span class="cs-block__num">05</span>
+            <h2 class="cs-block__title">Modelling &amp; <em>wireframe</em></h2>
+          </div>
+          <div class="ph ph--grid">
+            <span class="ph__mark" aria-hidden="true"></span>
+            <p class="ph__label">Wireframe / displace pass — add here</p>
+            <p class="ph__spec">Concrete displacement · 4K tileable maps</p>
+          </div>
+          <div class="body-copy" style="margin-top:clamp(20px,3vw,30px)">
+            <p>Cracks and spalling are displacement rather than texture, so the reflections break across them correctly. The geometry is simple; the surfaces carry the age.</p>
+          </div>
+        </section>
+
+        <section class="cs-block" id="vfx">
+          <div class="cs-block__head">
+            <span class="cs-block__num">06</span>
+            <h2 class="cs-block__title">Render <em>passes</em></h2>
+          </div>
+          <div class="cs-triple">
+            <div class="ph ph--vfx" style="min-height:180px"><p class="ph__spec">01 / Beauty</p></div>
+            <div class="ph ph--vfx" style="min-height:180px"><p class="ph__spec">02 / Mist</p></div>
+            <div class="ph ph--vfx" style="min-height:180px"><p class="ph__spec">03 / Final</p></div>
+          </div>
+          <ol class="cs-steps">
+            <li>Beauty, mist, reflection and depth passes rendered separately.</li>
+            <li>Mist re-graded by hand to keep the lamp beam warm and the fog cool.</li>
+            <li>Grain, halation and gate weave added in Resolve for a photographic finish.</li>
+          </ol>
+        </section>
+
+        <section class="cs-block" id="credits">
+          <div class="cs-block__head">
+            <span class="cs-block__num">07</span>
+            <h2 class="cs-block__title">Toolkit &amp; <em>credits</em></h2>
+          </div>
+          <div class="body-copy">
+            <p>A self-initiated environment study. Replace the credits below with your own team and roles.</p>
+          </div>
+          <div class="cs-tools">
+            <span class="cs-tool">Blender</span>
+            <span class="cs-tool">Cycles</span>
+            <span class="cs-tool">Geometry Nodes</span>
+            <span class="cs-tool">DaVinci Resolve</span>
+          </div>
+          <dl class="about__facts" style="margin-top:clamp(26px,3vw,38px)">
+            <div class="about__fact"><dt class="mono">Environment / light / grade</dt><dd>Your Name</dd></div>
+            <div class="about__fact"><dt class="mono">Sound</dt><dd>[ Collaborator ]</dd></div>
+            <div class="about__fact"><dt class="mono">Year</dt><dd>2026 — placeholder</dd></div>
+            <div class="about__fact"><dt class="mono">Runtime</dt><dd>[ 00:00 ] — add your runtime</dd></div>
+          </dl>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <section class="cs-next">
+    <div class="wrap cs-next__inner">
+      <div>
+        <span class="cs-next__label mono">Next chapter</span>
+        <a class="cs-next__link" href="project-01.html"><span>&rarr;</span> Project Title 01</a>
+      </div>
+      <a class="cs-back mono" href="../index.html#work">All work</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__bottom">
+      <p class="mono">&copy; 2026 Your Name</p>
+      <p class="mono">Placeholder case study — replace with your own project</p>
+      <a class="mono" href="#top">Back to top &uarr;</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js" defer></script>
+</body>
+</html>
