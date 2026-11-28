@@ -10,7 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Your Name — Blender Artist &amp; Filmmaker">
 <meta property="og:description" content="Independent filmmaker and Blender artist working in 3D animation, CGI, visual effects and cinematic environments.">
-<meta property="og:image" content="assets/img/og.webp">
+<meta property="og:image" content="https://onsundevelopers-prog.github.io/portfolioforfilms/assets/img/og.webp">
+<meta property="og:url" content="https://onsundevelopers-prog.github.io/portfolioforfilms/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -279,7 +280,9 @@
       <p class="contact__lede" data-reveal style="--d:80ms">Film collaborations, Blender and CGI commissions, VFX and one-off creative projects. If you have a frame you can't get out of your head, send it over.</p>
 
       <div class="contact__layout">
-        <form class="cform" id="contact-form" action="mailto:onsundevelopers@gmail.com" method="post" enctype="text/plain" data-reveal style="--d:140ms">
+        <form class="cform" id="contact-form" action="https://formsubmit.co/onsundevelopers@gmail.com" method="POST" data-reveal style="--d:140ms">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
           <div class="cform__row">
             <div class="cform__field">
               <label class="cform__label mono" for="cf-name">Name <span class="cform__req" aria-hidden="true">*</span></label>
@@ -312,7 +315,7 @@
               Send inquiry
               <svg width="18" height="10" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M0 5h16M12 1l4 4-4 4" stroke="currentColor"/></svg>
             </button>
-            <p class="cform__note mono">Opens your email app — nothing is stored on this site.</p>
+            <p class="cform__note mono">Sent straight to my inbox — nothing is stored on this site.</p>
           </div>
           <p class="cform__status mono" id="form-status" role="status" aria-live="polite"></p>
         </form>

@@ -16,6 +16,8 @@ python -m http.server 8000
 Or just open `index.html` in a browser. Deploy by uploading the folder to any
 static host (Netlify, Vercel, Cloudflare Pages, GitHub Pages).
 
+Live: https://onsundevelopers-prog.github.io/portfolioforfilms/ — GitHub Pages, deployed from the `main` branch.
+
 ## Structure
 
 ```
@@ -78,16 +80,27 @@ with:
 
 ## Contact form
 
-The contact section holds a real form (name, email, project type, brief).
-Because the site is static, `js/main.js` turns the submission into a prefilled
-`mailto:` message to `onsundevelopers@gmail.com` — no server, no third-party
-service, no data stored anywhere. Without JavaScript the form's own
-`action="mailto:…"` takes over, which still opens the visitor's mail client.
+The contact section holds a real form (name, email, project type, brief) that
+posts to **FormSubmit**, a hosted form-to-email endpoint, so an inquiry arrives
+in the inbox without the visitor's mail app ever opening:
 
-If you later want submissions delivered without opening a mail client, point
-the form at a hosted endpoint (Formspree, Web3Forms, Netlify Forms, or a
-Cloudflare Worker) by swapping `action` and removing the `submit` handler in
-`js/main.js`.
+```
+POST https://formsubmit.co/ajax/onsundevelopers@gmail.com
+```
+
+`js/main.js` sends the fields as JSON and reports the result inline under the
+button. The form's own `action="https://formsubmit.co/onsundevelopers@gmail.com"`
+covers visitors without JavaScript. No server, no database, no API key — the
+site stores nothing.
+
+**One-time activation:** the first submission sends a confirmation email to
+`onsundevelopers@gmail.com`; click the "Activate Form" link in it once and every
+later submission is delivered. Until then the page notices the activation reply
+and falls back to opening the visitor's mail app.
+
+To switch providers, change `ENDPOINT` in `js/main.js` and the form `action`,
+then swap the FormSubmit hidden fields (`_template`, `_captcha`) for whatever the
+new service requires (Formspree needs a form id, Web3Forms an access key).
 
 ## Media notes
 

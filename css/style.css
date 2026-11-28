@@ -1272,6 +1272,16 @@ body.is-scrolled .hero__scroll {
   display: none;
 }
 
+.cform__status[data-state="pending"],
+.cform__status[data-state="error"] {
+  color: var(--bone-65);
+}
+
+.cform .btn[disabled] {
+  opacity: 0.55;
+  cursor: progress;
+}
+
 .contact__direct {
   align-self: start;
   border-left: 1px solid var(--line-soft);

@@ -233,15 +233,41 @@
 
   /* ---------------------------------------------------------------------
      Contact form
-     The site is static, so the form composes a mailto message instead of
-     posting to a server. Without JS it falls back to the form's own
-     action="mailto:…", which does the same thing less gracefully.
+     The site is static, so the form posts to a hosted endpoint (FormSubmit)
+     that emails every inquiry straight to the inbox — no server, no database,
+     nothing stored on the page. If that request fails, the visitor is handed
+     a prefilled mailto: instead, so an inquiry is never lost. Without JS the
+     form's own action posts to the same endpoint directly.
      --------------------------------------------------------------------- */
   var form = document.getElementById("contact-form");
   var formStatus = document.getElementById("form-status");
 
   if (form && formStatus) {
     var ADDRESS = "onsundevelopers@gmail.com";
+    var ENDPOINT = "https://formsubmit.co/ajax/" + ADDRESS;
+    var submitBtn = form.querySelector('button[type="submit"]');
+
+    var say = function (text, state) {
+      formStatus.textContent = text;
+      formStatus.setAttribute("data-state", state || "");
+    };
+
+    var mailtoHref = function (data) {
+      var subject =
+        "Project inquiry" +
+        (data.get("type") ? " \u2014 " + data.get("type") : "");
+      var body =
+        "Name: " + String(data.get("name") || "").trim() +
+        "\nEmail: " + String(data.get("email") || "").trim() +
+        "\nProject type: " + String(data.get("type") || "") +
+        "\n\n" + String(data.get("message") || "").trim() +
+        "\n";
+      return (
+        "mailto:" + ADDRESS +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body)
+      );
+    };
 
     form.addEventListener("submit", function (event) {
       // Validation has already passed: the browser only fires submit on a
@@ -249,31 +275,70 @@
       event.preventDefault();
 
       var data = new FormData(form);
-      var name = String(data.get("name") || "").trim();
-      var email = String(data.get("email") || "").trim();
-      var type = String(data.get("type") || "").trim();
-      var message = String(data.get("message") || "").trim();
 
-      var subject =
-        "Project inquiry" +
-        (type ? " \u2014 " + type : "") +
-        (name ? " \u2014 " + name : "");
+      if (!window.fetch) {
+        window.location.href = mailtoHref(data);
+        return;
+      }
 
-      var body =
-        "Name: " + name +
-        "\nEmail: " + email +
-        "\nProject type: " + type +
-        "\n\n" + message +
-        "\n";
+      var payload = {};
+      data.forEach(function (value, key) {
+        payload[key] = String(value).trim();
+      });
+      payload._subject =
+        "Portfolio inquiry" + (payload.type ? " \u2014 " + payload.type : "");
+      payload._template = "table";
+      payload._captcha = "false";
 
-      var href =
-        "mailto:" + ADDRESS +
-        "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(body);
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.classList.add("is-busy");
+      }
+      say("Sending\u2026", "pending");
 
-      formStatus.textContent =
-        "Opening your email app \u2014 if nothing happens, write to " + ADDRESS + ".";
-      window.location.href = href;
+      fetch(ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify(payload)
+      })
+        .then(function (response) {
+          return response.json().then(function (json) {
+            return { ok: response.ok, json: json };
+          });
+        })
+        .then(function (result) {
+          if (!result.ok || String(result.json && result.json.success) !== "true") {
+            throw new Error(
+              String((result.json && result.json.message) || "send failed")
+            );
+          }
+          form.reset();
+          say(
+            "Sent \u2014 thank you. I usually reply within two working days.",
+            "sent"
+          );
+        })
+        .catch(function (error) {
+          // The endpoint can be down, rate-limited, or still waiting for its
+          // one-time activation click. Either way, fall back to email.
+          var needsActivation = /activ/i.test(String(error && error.message));
+          say(
+            needsActivation
+              ? "This inbox needs its one activation click before it can accept messages \u2014 opening your email app instead."
+              : "Couldn't send just now \u2014 opening your email app instead.",
+            "error"
+          );
+          window.location.href = mailtoHref(data);
+        })
+        .then(function () {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.classList.remove("is-busy");
+          }
+        });
     });
   }
 })();
